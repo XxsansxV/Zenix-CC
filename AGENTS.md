@@ -1,9 +1,9 @@
 # AGENTS.md - Instructions for AI agents and human contributors
 
-This file is the entry point for every agent (Antigravity or otherwise) and every human working on CCNIX. Read it fully before changing anything.
+This file is the entry point for every agent (Antigravity or otherwise) and every human working on Zenix-CC. Read it fully before changing anything.
 
 ## 1. Project in one paragraph
-CCNIX is a POSIX-oriented Unix-like OS for the Minecraft mod CC:Tweaked (Minecraft 1.21.1), written in Lua, with TCP/IP, WiFi over wireless modems, a framebuffer, a windowing system, and a tiling window manager. We develop and test in CraftOS-PC and validate in a real Minecraft world.
+Zenix-CC is a POSIX-oriented Unix-like OS for the Minecraft mod CC:Tweaked (Minecraft 1.21.1), written in Lua, with TCP/IP, WiFi over wireless modems, a framebuffer, a windowing system, and a tiling window manager. We develop and test in CraftOS-PC and validate in a real Minecraft world.
 
 ## 2. Reading order
 1. `DESIGN.md` - what we are building and why.

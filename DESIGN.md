@@ -1,6 +1,6 @@
-# CCNIX Design Specification
+# Zenix-CC Design Specification
 
-> **CCNIX** is a placeholder name. Rename freely (search/replace `ccnix`).
+> **Zenix-CC** (from *Zenith* + *Nix*). Licensed under the GNU General Public License v3.0 (see `LICENSE`).
 > Status: draft v0.1. Target: CC:Tweaked on Minecraft 1.21.1, developed and tested in CraftOS-PC.
 
 ## 1. Goals and non-goals
@@ -51,7 +51,7 @@ Rules:
 
 ## 4. Execution model
 
-Because Lua cannot be preempted or cloned, CCNIX has **two process types** behind one kernel interface.
+Because Lua cannot be preempted or cloned, Zenix-CC has **two process types** behind one kernel interface.
 
 ### 4.1 Native Lua processes (cooperative)
 - Each process is a coroutine running Lua code in a restricted environment that only exposes the `posix` library.
@@ -129,7 +129,7 @@ Implemented as a kernel module in Lua:
 - ARP, IPv4 (fragmentation and reassembly), ICMP (echo, errors, `ping`, `traceroute`), UDP, TCP (state machine, retransmission, congestion control, window scaling later), DNS stub resolver and a simple DNS server, DHCP client and server, routing table, simple firewall hooks later.
 - Loopback interface (`127.0.0.1`).
 - Socket API: `socket`, `bind`, `listen`, `accept`, `connect`, `send/recv`, `sendto/recvfrom`, `getsockopt/setsockopt`, `shutdown`, `getaddrinfo`, `select/poll`.
-- Netutils: `ifconfig`/`ip`, `ping`, `traceroute`, `netstat`, `nc`, `curl`-like client for CCNIX-hosted services, `sshd`-like remote shell (insecure toy crypto, flagged as such).
+- Netutils: `ifconfig`/`ip`, `ping`, `traceroute`, `netstat`, `nc`, `curl`-like client for Zenix-CC-hosted services, `sshd`-like remote shell (insecure toy crypto, flagged as such).
 
 ## 8. Graphics and windowing
 
@@ -181,7 +181,7 @@ Implemented as a kernel module in Lua:
 
 ## 13. Open decisions (to settle early)
 1. RV32 vs a custom bytecode for the VM (default: RV32IM, so existing toolchains work).
-2. Name of the OS, license, and contribution policy.
+2. Contribution policy (OS name settled as **Zenix-CC** and license as **GPL-3.0-or-later** in M0-01).
 3. Cooperative-only kernel for native processes (default) vs additional compile-time instrumentation to insert yield points.
 4. `hostfs` first or `cfs` first (default: `hostfs`).
 5. How strict the POSIX deviation list is allowed to be for native Lua processes (`fork`).

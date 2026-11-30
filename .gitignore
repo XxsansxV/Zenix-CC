@@ -1,0 +1,38 @@
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# CraftOS-PC runtime data and emulator state
+.craftos/
+craftos-data/
+computer/
+*.craftos
+
+# Minecraft world saves (never commit world saves)
+saves/
+world/
+*.mca
+*.mcr
+
+# Build artifacts, compiled outputs, and disk images
+build/
+dist/
+*.o
+*.a
+*.elf
+*.bin
+*.img
+*.raw
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Secrets and local environment
+.env
+.env.*

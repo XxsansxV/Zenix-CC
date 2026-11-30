@@ -1,4 +1,4 @@
-# CCNIX Roadmap
+# Zenix-CC Roadmap
 
 Task IDs are `M<milestone>-<nn>`. Use them in branch names, commits, and issues (see `AGENTS.md`).
 A task is `[x]` only when its definition of done is met. Milestones are mostly sequential, but the marked **parallel** items can start earlier along the seams listed in `AGENTS.md` section 6.4.
@@ -10,7 +10,7 @@ Legend: **(H)** needs a human decision or a real-game check, **(P)** can run in 
 ## M0 - Foundations and spikes
 Goal: a repo that boots a "hello" kernel, with the tools to test it, and answers to the biggest risks.
 
-- [ ] M0-01 Create repo skeleton from `ARCHITECTURE.md` section 2, license file, `.gitignore`. **(H: choose name and license)**
+- [x] M0-01 Create repo skeleton from `ARCHITECTURE.md` section 2, license file, `.gitignore`. **(H: choose name and license)**
 - [ ] M0-02 `docs/setup.md`: installing CraftOS-PC, running a project folder as a computer, running headless tests, configuring a 1.21.1 test server/world with CC:Tweaked and raised storage quota.
 - [ ] M0-03 `tools/run-tests` runner (headless CraftOS-PC) with exit codes; one dummy passing test.
 - [ ] M0-04 Platform shim skeleton `kernel/platform/` and `mock.lua` (virtual time, virtual fs, virtual modems).
@@ -114,13 +114,13 @@ Goal: compiled C programs run, with `fork`.
 - [ ] M5-05 `fork` for VM processes (memory copy first, copy-on-write after).
 - [ ] M5-06 Optimization: block caching/translation to Lua closures; re-benchmark. **(P)**
 - [ ] M5-07 Cross toolchain on the host (`tools/toolchain/`): compiler, linker, build scripts; reproducible build instructions.
-- [ ] M5-08 libc port (musl-based) with CCNIX syscall layer; headers; startup code.
+- [ ] M5-08 libc port (musl-based) with Zenix-CC syscall layer; headers; startup code.
 - [ ] M5-09 Run the Open POSIX Test Suite subset for process/file/signal interfaces; track pass rate in `CONFORMANCE.md`. **(P)**
 - [ ] M5-10 Rebuild selected utilities in C to validate the toolchain (`busybox`-like or hand-picked).
 - [ ] M5-11 `setuid`/`setgid` exec semantics and permissions for VM programs.
 - [ ] M5-12 Dynamic memory and shared memory (`mmap` subset, `shm_open`).
 
-**Exit:** a C hello world, a C program that forks and pipes, and a C-built utility run on CCNIX; benchmark numbers recorded.
+**Exit:** a C hello world, a C program that forks and pipes, and a C-built utility run on Zenix-CC; benchmark numbers recorded.
 
 ---
 
@@ -210,7 +210,7 @@ Goal: compositor, protocol, tiling WM.
 ---
 
 ## Open questions to resolve early
-- OS name and license (M0-01).
+- ~~OS name and license (M0-01).~~ Resolved: **Zenix-CC**, GNU GPL v3.0 (`GPL-3.0-or-later`).
 - VM performance outcome and its effect on T2 scope (M0-06, M5-01).
 - Whether `fork` for native Lua processes stays a documented deviation (see `DESIGN.md` section 13).
 - Which mods/config changes the team is willing to require (`DESIGN.md` section 12).

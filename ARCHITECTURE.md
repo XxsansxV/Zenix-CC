@@ -1,4 +1,4 @@
-# CCNIX Architecture
+# Zenix-CC Architecture
 
 Companion to `DESIGN.md`. This document describes how the system is structured in code. If it disagrees with `DESIGN.md` on intent, `DESIGN.md` wins; if it disagrees with the code, fix whichever is wrong in the same PR.
 
