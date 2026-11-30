@@ -11,7 +11,7 @@ Legend: **(H)** needs a human decision or a real-game check, **(P)** can run in 
 Goal: a repo that boots a "hello" kernel, with the tools to test it, and answers to the biggest risks.
 
 - [x] M0-01 Create repo skeleton from `ARCHITECTURE.md` section 2, license file, `.gitignore`. **(H: choose name and license)**
-- [ ] M0-02 `docs/setup.md`: installing CraftOS-PC, running a project folder as a computer, running headless tests, configuring a 1.21.1 test server/world with CC:Tweaked and raised storage quota.
+- [x] M0-02 `docs/setup.md`: installing CraftOS-PC, running a project folder as a computer, running headless tests, configuring a 1.21.1 test server/world with CC:Tweaked and raised storage quota.
 - [ ] M0-03 `tools/run-tests` runner (headless CraftOS-PC) with exit codes; one dummy passing test.
 - [ ] M0-04 Platform shim skeleton `kernel/platform/` and `mock.lua` (virtual time, virtual fs, virtual modems).
 - [ ] M0-05 `docs/ccapi-notes.md`: verified facts about yield limits, `fs` attributes and quota, modem channel limits, monitor sizes, teletext characters, event queue behaviour. Each fact has the experiment that proved it, in the emulator **and** in the real mod. **(H)**
