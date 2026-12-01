@@ -52,7 +52,7 @@ Companion to `DESIGN.md`. This document describes how the system is structured i
     libc/                     C library port, headers (built on host)
     zenixwin/                    window client library
   userland/
-    sh/  coreutils/  netutils/  ccwin/  ccwm/  apps/
+    sh/  coreutils/  netutils/  zenixwin/  zenixwm/  apps/
   etc/                        default config files (copied to rootfs)
   tools/                      host-side scripts (build, run tests, image tools)
   tests/
@@ -153,7 +153,7 @@ vnode interface (per filesystem):
 ```
 - **Compositor** (`zenixwin-compositor`): owns outputs, composes surfaces with damage tracking, routes input to the focused surface.
 - **Protocol** (`zenixwl`): messages for registry, surface create/destroy, buffer attach, commit, configure, input events, focus, close requests. Spec in `docs/zenixwl-protocol.md`.
-- **ccwm**: container tree (split/tab/stack), workspaces per output, keybinding engine, IPC for scripting/status clients.
+- **zenixwm**: container tree (split/tab/stack), workspaces per output, keybinding engine, IPC for scripting/status clients.
 - **fb backend**: converts RGB-ish client buffers to palette indices plus teletext characters. Palette allocation policy is a compositor concern (the 16-entry limit).
 
 ## 8. Resource budgets
