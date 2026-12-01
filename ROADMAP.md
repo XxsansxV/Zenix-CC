@@ -181,16 +181,16 @@ Goal: framebuffer and input devices.
 ## M9 - Windowing system and tiling window manager
 Goal: compositor, protocol, tiling WM.
 
-- [ ] M9-01 `docs/ccwl-protocol.md`: messages, object model, versioning. **(H)**
+- [ ] M9-01 `docs/zenixwl-protocol.md`: messages, object model, versioning. **(H)**
 - [ ] M9-02 Compositor core: outputs, surfaces, damage tracking, composition into fb.
-- [ ] M9-03 Server side of `ccwl` on a Unix-domain socket; client lifecycle.
-- [ ] M9-04 `libccwin` (Lua) and a text-cell terminal emulator client (runs a shell in a pty inside a window).
+- [ ] M9-03 Server side of `zenixwl` on a Unix-domain socket; client lifecycle.
+- [ ] M9-04 `libzenixwin` (Lua) and a text-cell terminal emulator client (runs a shell in a pty inside a window).
 - [ ] M9-05 Input routing: focus, keyboard, pointer, touch fallback.
-- [ ] M9-06 `ccwm`: container tree, split layouts, focus movement, resize, workspaces.
-- [ ] M9-07 `ccwm`: tabbed/stacked layouts, floating windows, fullscreen, multi-monitor workspaces.
+- [ ] M9-06 `zenixwm`: container tree, split layouts, focus movement, resize, workspaces.
+- [ ] M9-07 `zenixwm`: tabbed/stacked layouts, floating windows, fullscreen, multi-monitor workspaces.
 - [ ] M9-08 Config file, keybinding engine, IPC for status clients.
 - [ ] M9-09 Status bar, launcher, notification client.
-- [ ] M9-10 `libccwin` for C (VM processes) and a minimal toolkit.
+- [ ] M9-10 `libzenixwin` for C (VM processes) and a minimal toolkit.
 - [ ] M9-11 Graphical apps: file manager, text editor, image viewer.
 - [ ] M9-12 Real-game validation on a monitor wall. **(H)**
 

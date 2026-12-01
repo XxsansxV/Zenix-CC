@@ -142,14 +142,14 @@ Implemented as a kernel module in Lua:
 ### 8.2 Input
 - Keyboard and mouse events from the computer terminal, and touch events from monitors, are normalized into `/dev/input/*` event streams. Monitors give click events only, so hover and drag are available on the computer terminal but not on monitors; the window system must degrade gracefully.
 
-### 8.3 Windowing system (`ccwin`)
+### 8.3 Windowing system (`zenixwin`)
 - A **compositor** process owns the display devices and the input devices. Clients connect over a Unix-domain socket and exchange messages in a Wayland-like protocol: create surface, attach buffer, commit, damage, input events, focus, configure/resize.
 - Client buffers are text-cell buffers or sub-pixel buffers. The compositor does clipping, damage tracking, and flush to the framebuffer.
-- A client library (`libccwin`) for Lua, and for C programs (VM processes), plus a small toolkit.
+- A client library (`libzenixwin`) for Lua, and for C programs (VM processes), plus a small toolkit.
 
-### 8.4 Tiling window manager (`ccwm`)
+### 8.4 Tiling window manager (`zenixwm`)
 - An i3-style container tree: split horizontal/vertical, tabbed and stacked layouts, workspaces, floating windows, focus movement, resize, fullscreen, per-monitor workspaces.
-- Keybindings and config in `/etc/ccwm/config` and per-user config.
+- Keybindings and config in `/etc/zenixwm/config` and per-user config.
 - Status bar, launcher, and notification surfaces as separate clients.
 
 ## 9. Security and isolation model

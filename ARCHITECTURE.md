@@ -6,20 +6,20 @@ Companion to `DESIGN.md`. This document describes how the system is structured i
 
 ```
 +--------------------------------------------------------------+
-| Userland: sh, coreutils, netutils, ccwm, apps                |
+| Userland: sh, coreutils, netutils, zenixwm, apps             |
 +--------------------------------------------------------------+
-| libc (C ABI, VM) | posix.lua (native)  | libccwin             |
+| libc (C ABI, VM) | posix.lua (native)  | libzenixwin         |
 +--------------------------------------------------------------+
 |                     SYSCALL INTERFACE                        |
 +--------------------------------------------------------------+
 | Kernel                                                       |
 |  sched | proc | signal | fd | vfs | ipc | tty/pty | time     |
 |  net: socket | tcp | udp | icmp | ip | arp | wifi | link     |
-|  drivers: console | fb | input | modem | disk | rng | null    |
+|  drivers: console | fb | input | modem | disk | rng | null   |
 |  vm: rv32 interpreter (preemptible)                          |
 +--------------------------------------------------------------+
 | Platform shim (the only code that touches CC APIs)           |
-|  term, window, fs, peripheral, os, rednet-free modem access   |
+|  term, window, fs, peripheral, os, rednet-free modem access  |
 +--------------------------------------------------------------+
 | CC:Tweaked / CraftOS-PC                                      |
 +--------------------------------------------------------------+
@@ -50,7 +50,7 @@ Companion to `DESIGN.md`. This document describes how the system is structured i
   lib/
     posix/                    posix.lua (native API)
     libc/                     C library port, headers (built on host)
-    ccwin/                    window client library
+    zenixwin/                    window client library
   userland/
     sh/  coreutils/  netutils/  ccwin/  ccwm/  apps/
   etc/                        default config files (copied to rootfs)
@@ -149,10 +149,10 @@ vnode interface (per filesystem):
  clients --(unix socket, ccwl protocol)--> compositor --> fb backend --> term / monitor
                                                   ^
                   input devices ------------------+
- ccwm (tiling policy) is a client with privileged layout authority over the compositor.
+ zenixwm (tiling policy) is a client with privileged layout authority over the compositor.
 ```
-- **Compositor** (`ccwin-compositor`): owns outputs, composes surfaces with damage tracking, routes input to the focused surface.
-- **Protocol** (`ccwl`): messages for registry, surface create/destroy, buffer attach, commit, configure, input events, focus, close requests. Spec in `docs/ccwl-protocol.md`.
+- **Compositor** (`zenixwin-compositor`): owns outputs, composes surfaces with damage tracking, routes input to the focused surface.
+- **Protocol** (`zenixwl`): messages for registry, surface create/destroy, buffer attach, commit, configure, input events, focus, close requests. Spec in `docs/zenixwl-protocol.md`.
 - **ccwm**: container tree (split/tab/stack), workspaces per output, keybinding engine, IPC for scripting/status clients.
 - **fb backend**: converts RGB-ish client buffers to palette indices plus teletext characters. Palette allocation policy is a compositor concern (the 16-entry limit).
 
