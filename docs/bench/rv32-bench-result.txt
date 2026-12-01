@@ -1,0 +1,12 @@
+Zenix-CC M0-06 RV32I Benchmark
+Host: ComputerCraft 1.122.0 (Minecraft 1.21.1) | Lua: Lua 5.2
+Slice budget: 10000 instructions
+
+| Workload | Mode | Instructions | Slices | Elapsed (ms) | Speed (kIPS) | Verified |
+|---|---|---:|---:|---:|---:|---|
+| alu_sum | interpret | 600003 | 61 | 2167 | 276.9 | PASS |
+| mem_sweep | interpret | 514629 | 52 | 1876 | 274.3 | PASS |
+| xorshift32 | interpret | 800002 | 81 | 2929 | 273.1 | PASS |
+| alu_sum | decoded_cache | 600003 | 61 | 815 | 736.2 | PASS |
+| mem_sweep | decoded_cache | 514629 | 52 | 756 | 680.7 | PASS |
+| xorshift32 | decoded_cache | 800002 | 81 | 1614 | 495.7 | PASS |

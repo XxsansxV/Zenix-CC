@@ -18,5 +18,5 @@ needs a short decision note here **before** its implementation PR.
 
 | No. | Title | Status |
 |---|---|---|
-| 0001 | [VM performance gate (RV32I spike)](0001-vm-performance.md) | proposed |
+| 0001 | [VM performance gate (RV32I spike)](0001-vm-performance.md) | accepted |
 | 0002 | [Platform shim interface](0002-platform-shim-interface.md) | accepted |

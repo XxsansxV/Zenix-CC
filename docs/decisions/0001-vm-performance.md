@@ -1,9 +1,9 @@
 # 0001 - VM performance gate (RV32I interpreter spike)
 
-Status: proposed (awaiting real-game Minecraft 1.21.1 + CC:Tweaked measurements and human go/no-go)
+Status: accepted (GO for M5 — pure Lua RV32IM VM; approved by project maintainer)
 Task: M0-06
 Date: 2026-12-01
-Author: Antigravity (emulator baseline; real-mod numbers pending human run)
+Author: Antigravity (emulator baseline) & XxsansxV (real-game run and GO decision)
 
 ## Context
 `DESIGN.md` section 4.2 specifies a preemptible RV32IM emulator written in Lua to run compiled C
@@ -57,36 +57,35 @@ Observations from CraftOS-PC:
 
 ### Real Minecraft 1.21.1 + CC:Tweaked (Cobalt JVM)
 
-Status: **PENDING (human real-game run required)**.
-
-Steps to reproduce in-game (see `docs/setup.md` section 5):
-1. Copy the repository files to an in-game Advanced Computer's directory.
-2. Run `tests/bench/run_rv32_bench.lua` (or pass smaller counts if Cobalt is very slow, e.g.
-   `tests/bench/run_rv32_bench.lua 50000 100 25000 5000`).
-3. Record the table from `/rv32-bench-result.txt` below along with Minecraft version, mod loader,
-   CC:Tweaked version, and host CPU/JVM info.
+Raw capture: `docs/bench/rv32-bench-result.txt`.
+Host: `ComputerCraft 1.122.0 (Minecraft 1.21.1) | Lua: Lua 5.2`, slice budget = 10,000 instructions.
 
 | Workload | Mode | Instructions | Slices | Elapsed (ms) | Speed (kIPS) | Verified |
 |---|---|---:|---:|---:|---:|---|
-| `alu_sum` | `interpret` | pending | - | - | - | - |
-| `mem_sweep` | `interpret` | pending | - | - | - | - |
-| `xorshift32` | `interpret` | pending | - | - | - | - |
-| `alu_sum` | `decoded_cache` | pending | - | - | - | - |
-| `mem_sweep` | `decoded_cache` | pending | - | - | - | - |
-| `xorshift32` | `decoded_cache` | pending | - | - | - | - |
+| `alu_sum` | `interpret` | 600,003 | 61 | 2,167 | 276.9 | PASS |
+| `mem_sweep` | `interpret` | 514,629 | 52 | 1,876 | 274.3 | PASS |
+| `xorshift32` | `interpret` | 800,002 | 81 | 2,929 | 273.1 | PASS |
+| `alu_sum` | `decoded_cache` | 600,003 | 61 | 815 | 736.2 | PASS |
+| `mem_sweep` | `decoded_cache` | 514,629 | 52 | 756 | 680.7 | PASS |
+| `xorshift32` | `decoded_cache` | 800,002 | 81 | 1,614 | 495.7 | PASS |
 
-## Decision (proposed — pending real-game numbers)
-To be finalized by a human **(H: go/no-go for M5)** once the real Minecraft 1.21.1 + CC:Tweaked
-table above is populated:
+Observations from real Minecraft 1.21.1 + CC:Tweaked 1.122.0 (Cobalt):
+- Naive `interpret` sustains **273–277 kIPS** (~3.5x slower than CraftOS-PC C Lua, zero yield
+  timeouts).
+- Simple per-PC `decoded_cache` sustains **496–736 kIPS** (~1.8x–2.7x speedup over `interpret`,
+  roughly 0.5–0.74 MIPS), with ~13–36 ms per 10,000-instruction slice.
+- This is well above the ~100–200 kIPS threshold for interactive C utilities, before any
+  `load()`-based basic-block translation (M5-06).
 
-- **Go (pure Lua VM, with decoded cache / block translation):** if real-mod `decoded_cache`
-  reaches enough throughput for interactive C utilities (rough target: >= ~100–200 kIPS, or
-  promising enough that `load()`-based basic-block translation in M5-06 closes the gap).
-- **Optimize / block-translate first:** if real-mod `decoded_cache` is marginal (~20–100 kIPS),
-  prototype `load()`-compiled basic blocks before committing to the full M5 C ABI / musl port.
-- **Companion mod or descope T2:** if real-mod throughput is too slow even with block translation
-  (< ~20 kIPS) or hits Cobalt GC/memory limits, choose between `DESIGN.md` section 4.3 option 2
-  (companion mod peripheral) or option 3 (descope T2 to native Lua POSIX).
+## Decision
+**Accepted: GO for M5 using a pure-Lua RV32IM VM (`DESIGN.md` section 4.3, Option 1).**
+
+- Proceed with the pure-Lua RV32IM interpreter in M5-02 using decoded-instruction caching from the
+  start (avoiding redundant per-instruction bitfield extraction).
+- Keep `load()`-based basic-block translation in M5-06 as a follow-up optimization pass (not a
+  blocker for M5 bring-up).
+- No companion Minecraft mod (Option 2) is needed, and Tier T2 (C ABI + true `fork()`) remains in
+  scope (rejecting Option 3).
 
 ## Alternatives considered
 1. **Pure Lua RV32IM interpreter + decoded cache / `load()` block translator** (`DESIGN.md` 4.3.1):
@@ -102,11 +101,14 @@ table above is populated:
     `tests/unit/bench/rv32_bench_test.lua`.
   - `tests/bench/run_rv32_bench.lua` ran twice in CraftOS-PC headless; all 6 workload/mode pairs
     verified `PASS`.
+- **Verified (Real Minecraft 1.21.1 + CC:Tweaked 1.122.0):**
+  - `tests/bench/run_rv32_bench.lua` ran on an in-game computer (`docs/bench/rv32-bench-result.txt`);
+    all 6 workload/mode pairs verified `PASS` with zero yield timeouts.
 - **Not verified:**
-  - Real Minecraft 1.21.1 + CC:Tweaked (Cobalt) benchmark run (tracked above; required before
-    marking M0-06 `[x]` and before starting M5).
+  - Full RV32IM (`M` multiply/divide extension), byte/halfword loads/stores, paged memory overhead,
+    and `load()` basic-block translation (all scoped to M5-02 / M5-06).
 
 ## Consequences
-- `M0-06` remains open (`[ ]`) in `ROADMAP.md` until the real-game table is filled in and a human
-  updates this note's status from `proposed` to `accepted`.
+- **M0-06** is complete (`[x]` in `ROADMAP.md`) and **M5** (RV32IM VM + C ABI + true `fork()`) is
+  cleared to proceed in pure Lua without a companion mod.
 - `tests/bench/rv32_bench.lua` gives M5-02 and M5-06 a reproducible baseline to compare against.
