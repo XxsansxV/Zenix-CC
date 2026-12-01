@@ -138,7 +138,21 @@ craftos --headless -d /tmp/zenix-cc-test-data \
 
 - **`--exec` and `--script` run before normal startup scripts.** If your `--exec` snippet or `--script` calls `os.shutdown()`, `/startup.lua` will not run automatically unless you explicitly invoke it (e.g., `shell.run("/zenix/startup.lua")`).
 - **Terminal redraw output:** `--headless` prints incremental terminal redraws separated by `\r` (carriage returns) and padded spaces.
-- **Project test runner:** Once **M0-03** is complete, `tools/run-tests` will wrap this headless CraftOS-PC invocation, parse structured pass/fail output, and return non-zero exit codes for CI and local pre-merge checks.
+- **Project test runner:** use `tools/run-tests` (see below); it wraps this headless invocation and returns exit codes for CI and local pre-merge checks.
+
+### Project test runner: `tools/run-tests`
+
+```bash
+tools/run-tests                    # unit suite
+tools/run-tests unit selftest      # only tests whose "file::name" contains "selftest"
+tools/run-tests conformance        # or: integration
+CRAFTOS=/path/to/craftos tools/run-tests
+```
+
+- Exit codes: `0` all passed, `1` a test failed, `2` harness error (CraftOS-PC missing, bad suite, no result produced).
+- The repository is mounted read-only at `/zenix` in a throwaway data directory; the working tree is never modified.
+- Test files are `tests/<suite>/**/*_test.lua`. Each returns a table of `name = function`; a test fails if it raises an error. Modules are loaded with `require("kernel.boot")` style paths (the driver sets `package.path` for `/zenix`).
+- The driver (`tools/test-driver.lua`) writes its report to a result file instead of stdout, because headless stdout contains terminal redraw noise.
 
 ### CraftOS-PC vs real CC:Tweaked differences to keep in mind
 

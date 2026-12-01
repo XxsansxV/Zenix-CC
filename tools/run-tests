@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# tools/run-tests - run the Zenix-CC test suite headless in CraftOS-PC.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Usage: tools/run-tests [suite] [name-filter]
+#   suite        unit (default), conformance, or integration
+#   name-filter  only run tests whose "file::name" contains this literal string
+#
+# Environment: CRAFTOS  path to the craftos binary (default: craftos)
+#
+# Exit codes: 0 all tests passed; 1 at least one test failed;
+#             2 harness error (craftos missing, no result produced, bad arguments).
+#
+# The repository is mounted read-only at /zenix in a throwaway data directory,
+# so the working tree is never modified. See docs/setup.md section 4.
+
+set -u
+
+suite="${1:-unit}"
+filter="${2:-}"
+craftos="${CRAFTOS:-craftos}"
+
+case "$suite" in
+    unit|conformance|integration) ;;
+    *) echo "run-tests: unknown suite '$suite' (unit|conformance|integration)" >&2; exit 2 ;;
+esac
+
+if ! command -v "$craftos" >/dev/null 2>&1; then
+    echo "run-tests: '$craftos' not found; install CraftOS-PC (docs/setup.md)" >&2
+    exit 2
+fi
+
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+data="$(mktemp -d "${TMPDIR:-/tmp}/zenix-tests.XXXXXX")"
+trap 'rm -rf "$data"' EXIT
+
+# --args is a single string; the driver receives it split on whitespace.
+"$craftos" --headless -d "$data" \
+    --mount-ro "zenix=$repo" \
+    --script "$repo/tools/test-driver.lua" \
+    --args "$suite $filter" >"$data/stdout.log" 2>&1
+craftos_status=$?
+
+result="$data/computer/0/zenix-result.txt"
+if [ ! -f "$result" ]; then
+    echo "run-tests: no result file produced (craftos exit $craftos_status); raw output:" >&2
+    cat "$data/stdout.log" >&2
+    exit 2
+fi
+
+summary="$(head -n 1 "$result")"
+tail -n +2 "$result"
+echo "run-tests [$suite]: $summary"
+
+case "$summary" in
+    OK\ *) exit 0 ;;
+    *) exit 1 ;;
+esac
