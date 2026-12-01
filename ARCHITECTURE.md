@@ -146,9 +146,9 @@ vnode interface (per filesystem):
 ## 7. Windowing and graphics
 
 ```
- clients --(unix socket, ccwl protocol)--> compositor --> fb backend --> term / monitor
-                                                  ^
-                  input devices ------------------+
+ clients --(unix socket, zenixwl protocol)--> compositor --> fb backend --> term / monitor
+                                                     ^
+                     input devices ------------------+
  zenixwm (tiling policy) is a client with privileged layout authority over the compositor.
 ```
 - **Compositor** (`zenixwin-compositor`): owns outputs, composes surfaces with damage tracking, routes input to the focused surface.
