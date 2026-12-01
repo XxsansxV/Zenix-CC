@@ -1,0 +1,53 @@
+name: tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: unit tests (CraftOS-PC headless)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # Defensive: make SDL independent of any display/audio device on the runner.
+      SDL_VIDEODRIVER: dummy
+      SDL_AUDIODRIVER: dummy
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install CraftOS-PC (PPA)
+        run: |
+          sudo add-apt-repository -y ppa:jackmacwindows/ppa
+          sudo apt-get update
+          sudo apt-get install -y craftos-pc
+        continue-on-error: true
+
+      - name: Install CraftOS-PC (AppImage fallback)
+        run: |
+          if command -v craftos >/dev/null 2>&1; then
+              echo "craftos already installed via PPA"
+              exit 0
+          fi
+          sudo apt-get install -y libfuse2t64 || sudo apt-get install -y libfuse2
+          sudo wget -O /opt/CraftOS-PC.AppImage \
+              https://github.com/MCJack123/craftos2/releases/latest/download/CraftOS-PC.x86_64.AppImage
+          sudo chmod +x /opt/CraftOS-PC.AppImage
+          printf '#!/bin/sh\nexec /opt/CraftOS-PC.AppImage --appimage-extract-and-run "$@"\n' \
+              | sudo tee /usr/local/bin/craftos >/dev/null
+          sudo chmod +x /usr/local/bin/craftos
+
+      - name: CraftOS-PC version
+        run: craftos --version
+
+      - name: Run unit tests
+        run: tools/run-tests unit

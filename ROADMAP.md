@@ -18,7 +18,7 @@ Goal: a repo that boots a "hello" kernel, with the tools to test it, and answers
 - [ ] M0-06 **Spike: RV32 interpreter speed.** Minimal RV32I loop in Lua, benchmark instructions/second in CraftOS-PC and in the real mod. Write `docs/decisions/0001-vm-performance.md` with real numbers. **(H: go/no-go for M5)**
 - [ ] M0-07 **Spike: teletext framebuffer.** Draw a gradient and a moving rectangle with the 2x3 sub-pixel scheme on the computer terminal and on a monitor; measure frame rate. **(P)**
 - [ ] M0-08 **Spike: modem throughput.** Measure message size limits, latency, and loss on wired and wireless modems. **(P, H)**
-- [ ] M0-09 CI: run `tools/run-tests` on every PR (if a CI host can run CraftOS-PC headless; otherwise document local pre-merge checks).
+- [x] M0-09 CI: run `tools/run-tests` on every PR (if a CI host can run CraftOS-PC headless; otherwise document local pre-merge checks).
 - [x] M0-10 `docs/questions.md` and `docs/decisions/` templates.
 
 **Exit:** `startup.lua` boots, prints a kernel banner, runs the test suite, and the three spike reports exist.

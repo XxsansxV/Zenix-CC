@@ -154,6 +154,19 @@ CRAFTOS=/path/to/craftos tools/run-tests
 - Test files are `tests/<suite>/**/*_test.lua`. Each returns a table of `name = function`; a test fails if it raises an error. Modules are loaded with `require("kernel.boot")` style paths (the driver sets `package.path` for `/zenix`).
 - The driver (`tools/test-driver.lua`) writes its report to a result file instead of stdout, because headless stdout contains terminal redraw noise.
 
+### Continuous integration (GitHub Actions)
+
+`.github/workflows/tests.yml` runs `tools/run-tests unit` on every pull request and on pushes to
+`main`, on `ubuntu-24.04`. It installs CraftOS-PC from the PPA, falling back to the AppImage
+(wrapped as `craftos`) if the PPA install fails. Add the `conformance` and `integration` suites to
+the workflow when they contain tests.
+
+- Recommended repository setting (needs a maintainer): protect `main` and require the
+  `unit tests (CraftOS-PC headless)` check before merging (`AGENTS.md` 6.1).
+- Run the same check locally before opening a PR: `tools/run-tests`.
+- The CI result only covers CraftOS-PC; milestone-closing PRs still need the real-game run
+  (section 6).
+
 ### CraftOS-PC vs real CC:Tweaked differences to keep in mind
 
 CraftOS-PC creates `<data-dir>/config/global.json` on first run. Several defaults differ from real CC:Tweaked in Minecraft:
