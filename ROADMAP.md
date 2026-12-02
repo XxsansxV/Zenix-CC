@@ -28,7 +28,7 @@ Goal: a repo that boots a "hello" kernel, with the tools to test it, and answers
 ## M1 - Kernel core
 Goal: processes, scheduling, syscalls (native process type), terminal output.
 
-- [ ] M1-01 `core/errno`, `core/log` (ring buffer), `core/util`, `core/bitops`.
+- [x] M1-01 `core/errno`, `core/log` (ring buffer), `core/util`, `core/bitops`.
 - [ ] M1-02 Boot sequence and platform checks with actionable error messages.
 - [ ] M1-03 Event dispatcher: platform events routed to registered handlers.
 - [ ] M1-04 Scheduler main loop with time budget per iteration; timers; wait queues.
