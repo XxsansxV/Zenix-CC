@@ -309,10 +309,14 @@ function M.exit(proc, status)
         init_proc.child_waitq:wake_all("child_exit")
     end
 
-    -- Notify parent so any blocked waitpid() wakes up.
-    local parent = procs[proc.ppid]
-    if parent and parent.child_waitq then
-        parent.child_waitq:wake_all("child_exit")
+    -- Notify parent so any blocked waitpid() wakes up; if PID 1 exits, halt scheduler.
+    if proc.pid == 1 then
+        sched.stop()
+    else
+        local parent = procs[proc.ppid]
+        if parent and parent.child_waitq then
+            parent.child_waitq:wake_all("child_exit")
+        end
     end
     return true
 end

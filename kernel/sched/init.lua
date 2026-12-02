@@ -29,6 +29,7 @@ local runq = {}           -- FIFO array of READY tasks
 local in_runq = {}        -- task -> true (O(1) duplicate guard)
 local current_task = nil
 local running_loop = false
+local stop_requested = false
 local tick_budget_ms = M.DEFAULT_TICK_BUDGET_MS
 local max_tasks_per_tick = M.MAX_TASKS_PER_TICK
 local total_ticks = 0
@@ -42,6 +43,7 @@ function M.init(opts)
     in_runq = {}
     current_task = nil
     running_loop = false
+    stop_requested = false
     tick_budget_ms = (type(opts.tick_budget_ms) == "number" and opts.tick_budget_ms > 0)
         and opts.tick_budget_ms or M.DEFAULT_TICK_BUDGET_MS
     max_tasks_per_tick = (type(opts.max_tasks_per_tick) == "number" and opts.max_tasks_per_tick > 0)
@@ -56,6 +58,7 @@ end
 -- @return boolean ok
 function M.shutdown()
     running_loop = false
+    stop_requested = false
     runq = {}
     in_runq = {}
     current_task = nil
@@ -234,6 +237,14 @@ function M.step()
     fired = fired + timer.fire_due()
 
     local ev_count = 0
+    if stop_requested then
+        return {
+            ran = ran,
+            timers_fired = fired,
+            events = 0,
+            idle = true,
+        }
+    end
     if #runq > 0 then
         -- Work remains: non-blocking drain also yields cleanly to CC:Tweaked.
         ev_count = event.drain()
@@ -268,24 +279,27 @@ end
 -- @return number ticks Number of iterations executed.
 function M.run(max_ticks)
     running_loop = true
+    stop_requested = false
     local ticks = 0
-    while running_loop do
+    while running_loop and not stop_requested do
         if max_ticks and ticks >= max_ticks then
             break
         end
         local st = M.step()
         ticks = ticks + 1
-        if st.idle then
+        if st.idle or stop_requested then
             break
         end
     end
     running_loop = false
+    stop_requested = false
     return ticks
 end
 
 --- Signal M.run() to exit after the current step finishes.
 function M.stop()
     running_loop = false
+    stop_requested = true
 end
 
 --- Self-test: run timer, waitq, and round-robin task selftests.

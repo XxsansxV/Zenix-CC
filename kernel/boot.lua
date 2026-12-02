@@ -23,6 +23,7 @@ M.MIN_FREE_BYTES  = 256 * 1024        -- 256 KiB minimum free space warning
 
 -- Ordered core modules loaded during early boot (ARCHITECTURE.md §2).
 M.CORE_MODULES = {
+    "kernel.platform",
     "kernel.core.errno",
     "kernel.core.bitops",
     "kernel.core.util",
@@ -30,6 +31,8 @@ M.CORE_MODULES = {
     "kernel.core.event",
     "kernel.sched",
     "kernel.proc",
+    "kernel.proc.loader",
+    "kernel.proc.init_proc",
     "kernel.syscall",
     "kernel.dev.console",
     "kernel.dev.kmsg",
@@ -180,6 +183,34 @@ function M.init(opts)
     return true, report
 end
 
+--- Run selftest() across all registered M1 kernel modules and return a summary.
+-- @return table summary { ok = boolean, passed = number, failed = number, results = table }
+function M.run_all_selftests()
+    local results = {}
+    local passed, failed = 0, 0
+    for _, mod_name in ipairs(M.CORE_MODULES) do
+        local ok_req, mod = pcall(require, mod_name)
+        if not ok_req or type(mod) ~= "table" then
+            failed = failed + 1
+            results[#results + 1] = { name = mod_name, ok = false, msg = tostring(mod) }
+        elseif type(mod.selftest) == "function" then
+            local ok, msg = mod.selftest()
+            if ok then
+                passed = passed + 1
+            else
+                failed = failed + 1
+            end
+            results[#results + 1] = { name = mod_name, ok = (ok == true), msg = msg }
+        end
+    end
+    return {
+        ok = (failed == 0),
+        passed = passed,
+        failed = failed,
+        results = results,
+    }
+end
+
 --- Run self-tests for the kernel bootstrap and all core modules.
 -- @return boolean ok True if all self-tests pass.
 -- @return string|nil msg Failure reason if ok is false.
@@ -191,12 +222,11 @@ function M.selftest()
     if type(M.VERSION) ~= "string" or M.VERSION == "" then
         return false, "invalid VERSION"
     end
-    for _, mod_name in ipairs(M.CORE_MODULES) do
-        local mod = require(mod_name)
-        if type(mod.selftest) == "function" then
-            local ok, msg = mod.selftest()
-            if not ok then
-                return false, mod_name .. ": " .. tostring(msg)
+    local summary = M.run_all_selftests()
+    if not summary.ok then
+        for _, r in ipairs(summary.results) do
+            if not r.ok then
+                return false, r.name .. ": " .. tostring(r.msg)
             end
         end
     end

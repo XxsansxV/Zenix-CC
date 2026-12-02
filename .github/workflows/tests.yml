@@ -51,3 +51,6 @@ jobs:
 
       - name: Run unit tests
         run: tools/run-tests unit
+
+      - name: Run integration tests
+        run: tools/run-tests integration
