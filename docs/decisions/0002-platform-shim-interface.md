@@ -21,6 +21,7 @@ needs a stable interface it can run against either real CC (`cc.lua`) or a deter
 | `fs.*` | `exists is_dir list size open make_dir delete move copy free_space capacity` |
 | `modem.list()` / `modem.get(name)` | modem names / modem object |
 | `console.write(text) size() clear()` | minimal text output |
+| `info()` | platform metadata `{ host, lua_version, is_color, has_bit32 }` (added in M1-02) |
 
 Conventions:
 - Failures return `nil, reason` where `reason` is a symbolic errno **name** string

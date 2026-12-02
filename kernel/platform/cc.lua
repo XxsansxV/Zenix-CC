@@ -276,9 +276,31 @@ end
 
 M.console = {}
 
---- Write text at the cursor. @param text string
+--- Write text at the cursor, handling '\n' newlines with scrolling.
+-- @param text string
 function M.console.write(text)
-    term.write(text)
+    local s = tostring(text)
+    local _, h = term.getSize()
+    local pos = 1
+    while pos <= #s do
+        local nl = s:find("\n", pos, true)
+        if nl then
+            if nl > pos then
+                term.write(s:sub(pos, nl - 1))
+            end
+            local _, y = term.getCursorPos()
+            if y >= h then
+                term.scroll(1)
+                term.setCursorPos(1, h)
+            else
+                term.setCursorPos(1, y + 1)
+            end
+            pos = nl + 1
+        else
+            term.write(s:sub(pos))
+            break
+        end
+    end
 end
 
 --- Terminal size. @return number width, number height
@@ -363,6 +385,17 @@ function M.modem.get(name)
     return wrap_modem(name)
 end
 
+--- Platform identity and capability metadata (added in M1-02).
+-- @return table info { host, lua_version, is_color, has_bit32 }
+function M.info()
+    return {
+        host = tostring(_HOST or "unknown"),
+        lua_version = tostring(_VERSION or "unknown"),
+        is_color = term.isColor(),
+        has_bit32 = type(bit32) == "table",
+    }
+end
+
 --- Initialize the backend (nothing to do). @return boolean ok
 function M.init()
     return true
@@ -373,7 +406,7 @@ end
 -- @return string|nil msg
 function M.selftest()
     local fns = {
-        "clock", "epoch_ms", "start_timer", "cancel_timer", "pull", "queue",
+        "clock", "epoch_ms", "start_timer", "cancel_timer", "pull", "queue", "info",
     }
     for _, k in ipairs(fns) do
         if type(M[k]) ~= "function" then
