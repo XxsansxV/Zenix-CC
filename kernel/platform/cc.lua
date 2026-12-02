@@ -385,14 +385,18 @@ function M.modem.get(name)
     return wrap_modem(name)
 end
 
---- Platform identity and capability metadata (added in M1-02).
--- @return table info { host, lua_version, is_color, has_bit32 }
+--- Platform identity and capability metadata (added in M1-02; keys added in M1-08).
+-- @return table info { host, lua_version, is_color, has_bit32, keys }
 function M.info()
     return {
         host = tostring(_HOST or "unknown"),
         lua_version = tostring(_VERSION or "unknown"),
         is_color = term.isColor(),
         has_bit32 = type(bit32) == "table",
+        keys = {
+            enter = keys and keys.enter or 257,
+            backspace = keys and keys.backspace or 259,
+        },
     }
 end
 

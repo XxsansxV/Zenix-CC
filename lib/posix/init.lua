@@ -94,6 +94,11 @@ function M.new(yield_fn)
         return P.syscall("write", fd, data)
     end
 
+    --- Read up to `count` bytes from file descriptor `fd` (POSIX.1-2024, read()).
+    function P.read(fd, count)
+        return P.syscall("read", fd, count)
+    end
+
     return P
 end
 

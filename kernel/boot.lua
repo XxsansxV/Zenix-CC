@@ -31,6 +31,7 @@ M.CORE_MODULES = {
     "kernel.sched",
     "kernel.proc",
     "kernel.syscall",
+    "kernel.dev.console",
 }
 
 local function parse_cc_version(host)

@@ -595,14 +595,15 @@ function M.new(opts)
         return api
     end
 
-    --- Platform identity and capability metadata (added in M1-02).
-    -- @return table info { host, lua_version, is_color, has_bit32 }
+    --- Platform identity and capability metadata (added in M1-02; keys added in M1-08).
+    -- @return table info { host, lua_version, is_color, has_bit32, keys }
     function P.info()
         return {
             host = opts.host or "ComputerCraft 1.122.0 (Mock)",
             lua_version = opts.lua_version or tostring(_VERSION or "Lua 5.2"),
             is_color = (opts.is_color ~= false),
             has_bit32 = (opts.has_bit32 ~= false),
+            keys = opts.keys or { enter = 257, backspace = 259 },
         }
     end
 
