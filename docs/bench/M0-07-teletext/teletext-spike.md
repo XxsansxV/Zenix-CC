@@ -3,14 +3,14 @@
 Task: `M0-07` (`DESIGN.md` §8.1, `ROADMAP.md`).
 
 ## What was built
-- [`tests/bench/teletext_fb.lua`](../../tests/bench/teletext_fb.lua) — Portable 2x3 sub-pixel
+- [`tests/bench/teletext_fb.lua`](../../../tests/bench/teletext_fb.lua) — Portable 2x3 sub-pixel
   framebuffer using CC:Tweaked teletext block characters (`128..159`), 16-entry reprogrammable
   gradient palette, per-cell 2-color quantization with automatic bit-5 inversion + fg/bg swap,
   clipped rectangle drawing, and dirty-row tracking.
-- [`tests/bench/run_teletext_bench.lua`](../../tests/bench/run_teletext_bench.lua) — Runnable
+- [`tests/bench/run_teletext_bench.lua`](../../../tests/bench/run_teletext_bench.lua) — Runnable
   benchmark drawing a 16-color diagonal gradient + bouncing rectangle on `term` and on any
   attached `monitor` (at scale `1.0` and `0.5`), comparing `full_redraw` vs `dirty_rows`.
-- [`tests/unit/bench/teletext_fb_test.lua`](../../tests/unit/bench/teletext_fb_test.lua) — Unit
+- [`tests/unit/bench/teletext_fb_test.lua`](../../../tests/unit/bench/teletext_fb_test.lua) — Unit
   tests verifying all 64 2-color 2x3 patterns round-trip exactly, gradient bounds, clipping, and
   dirty-row flushing.
 
