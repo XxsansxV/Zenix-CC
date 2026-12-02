@@ -1,0 +1,23 @@
+# Zenix-CC Milestone M1 Acceptance Run
+Host: ComputerCraft 1.122.0 (Minecraft 1.21.1) | Lua: Lua 5.2
+
+boot.init: ok=true modules=14 warnings=1 errors=0
+  WARN: storage quota is 1000000 bytes (< 16 MiB recommended); raise computer_space_limit in serverconfig/computercraft-server.toml (see docs/setup.md)
+kernel_selftests: ok=true passed=14 failed=0
+  PASS kernel.platform
+  PASS kernel.core.errno
+  PASS kernel.core.bitops
+  PASS kernel.core.util
+  PASS kernel.core.log
+  PASS kernel.core.event
+  PASS kernel.sched
+  PASS kernel.proc
+  PASS kernel.proc.loader
+  PASS kernel.proc.init_proc
+  PASS kernel.syscall
+  PASS kernel.dev.console
+  PASS kernel.dev.kmsg
+  PASS kernel.core.panic
+
+m1_exit_hello_reap: ok=true init_exit=0 remaining_procs=1 elapsed_ms=230
+OVERALL: PASS
