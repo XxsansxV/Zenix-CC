@@ -1,0 +1,12 @@
+# Zenix-CC M0-07 Teletext Framebuffer Benchmark
+Host: ComputerCraft 1.122.0 (Minecraft 1.21.1) | Lua: Lua 5.2
+Frames per run: 60
+
+| Target | Chars | Sub-px (2x3) | Mode | Rows blitted | Elapsed (ms) | FPS | ms/frame |
+|---|---|---|---|---:|---:|---:|---:|
+| term | 51x19 | 102x57 | full_redraw | 1140 | 1624 | 36.9 | 27.07 |
+| term | 51x19 | 102x57 | dirty_rows | 293 | 348 | 172.4 | 5.80 |
+| monitor_1 (scale=1.0) | 82x40 | 164x120 | full_redraw | 2400 | 3507 | 17.1 | 58.45 |
+| monitor_1 (scale=1.0) | 82x40 | 164x120 | dirty_rows | 571 | 414 | 144.9 | 6.90 |
+| monitor_1 (scale=0.5) | 164x81 | 328x243 | full_redraw | 4860 | 12755 | 4.7 | 212.58 |
+| monitor_1 (scale=0.5) | 164x81 | 328x243 | dirty_rows | 1084 | 1336 | 44.9 | 22.27 |
