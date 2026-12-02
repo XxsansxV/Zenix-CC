@@ -28,6 +28,7 @@ M.CORE_MODULES = {
     "kernel.core.util",
     "kernel.core.log",
     "kernel.core.event",
+    "kernel.sched",
 }
 
 local function parse_cc_version(host)
