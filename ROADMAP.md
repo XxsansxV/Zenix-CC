@@ -30,7 +30,7 @@ Goal: processes, scheduling, syscalls (native process type), terminal output.
 
 - [x] M1-01 `core/errno`, `core/log` (ring buffer), `core/util`, `core/bitops`.
 - [x] M1-02 Boot sequence and platform checks with actionable error messages.
-- [ ] M1-03 Event dispatcher: platform events routed to registered handlers.
+- [x] M1-03 Event dispatcher: platform events routed to registered handlers.
 - [ ] M1-04 Scheduler main loop with time budget per iteration; timers; wait queues.
 - [ ] M1-05 Process table, PID allocation, credentials, process states.
 - [ ] M1-06 Native process loader: sandboxed environment exposing only `posix`; coroutine-based syscalls.

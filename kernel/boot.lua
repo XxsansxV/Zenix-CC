@@ -27,6 +27,7 @@ M.CORE_MODULES = {
     "kernel.core.bitops",
     "kernel.core.util",
     "kernel.core.log",
+    "kernel.core.event",
 }
 
 local function parse_cc_version(host)
