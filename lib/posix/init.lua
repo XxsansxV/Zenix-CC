@@ -37,6 +37,9 @@ function M.new(yield_fn)
     local P = {
         errno = 0,
         E = make_readonly_errno(),
+        WNOHANG = 1,
+        CLOCK_REALTIME = 0,
+        CLOCK_MONOTONIC = 1,
     }
 
     --- Invoke a kernel syscall by name, updating `posix.errno` on failure.

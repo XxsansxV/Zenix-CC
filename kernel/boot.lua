@@ -30,6 +30,7 @@ M.CORE_MODULES = {
     "kernel.core.event",
     "kernel.sched",
     "kernel.proc",
+    "kernel.syscall",
 }
 
 local function parse_cc_version(host)
