@@ -1,0 +1,51 @@
+# Zenix-CC M0-05 CC API Probe Result
+host: ComputerCraft 1.122.0 (Minecraft 1.21.1)
+lua_version: Lua 5.2
+debug_lib: table
+bit32_lib: table
+periphemu_lib: nil
+
+## 1. Clocks and Yield
+yield_100_roundtrips: epoch_dt_ms=18 clock_dt_s=0.050
+yield_timeout_test: ok=false dt_ms=7093 err=.../bench/ccapi_probe.lua:85: Too long without yielding
+
+## 2. Filesystem (fs)
+capacity_bytes: 1000000
+free_space_bytes: 997137
+attributes_root: created=number(1796213592665), isDir=boolean(true), isReadOnly=boolean(false), modification=number(1796214077141), modified=number(1796214077141), size=number(0)
+attributes_file: created=number(1796214120171), isDir=boolean(false), isReadOnly=boolean(false), modification=number(1796214120179), modified=number(1796214120179), size=number(5)
+delete_missing: ok=true
+makeDir_idempotent: ok=true
+makeDir_over_file: ok=false | .../bench/ccapi_probe.lua:134: /zx-probe-fs/f.bin: File exists
+move_onto_existing: ok=false | .../bench/ccapi_probe.lua:135: File exists
+copy_onto_existing: ok=false | .../bench/ccapi_probe.lua:136: /zx-probe-fs/f2.bin: File exists
+combine_dotdot: a/c
+binary_read_seek: r2=he rest=llo eof=nil readAll_eof= seek_set1=1 seek_end=5
+quota_exhaustion: free_before=995637 wrote=995328 final_size=995328 write_ok=false write_err=.../bench/ccapi_probe.lua:165: Out of space flush_ok=true flush_err=nil close_ok=true close_err=nil
+
+## 3. Modems
+modems_found: back
+modem[1]_name: back isWireless=false
+modem_max_open_channels: 128 err=Too many open channels
+modem_open_neg1: ok=false | Expected number in range 0-65535
+modem_open_65536: ok=false | Expected number in range 0-65535
+modem_self_receive: false
+modem_peer_delivery: skipped (only 1 modem attached)
+
+## 4. Terminal and Monitors
+computer_term: size=82x40 subpx=164x120 isColor=true blit=function white_rgb=0.94,0.94,0.94
+monitor[monitor_0]: isColor=true
+  scale=0.5 -> 164x81 chars (2x3 subpx: 328x243)
+  scale=1.0 -> 82x40 chars (2x3 subpx: 164x120)
+  scale=2.0 -> 41x20 chars (2x3 subpx: 82x60)
+  scale=3.0 -> 27x13 chars (2x3 subpx: 54x39)
+  scale=4.0 -> 21x10 chars (2x3 subpx: 42x30)
+  scale=5.0 -> 16x8 chars (2x3 subpx: 32x24)
+
+## 5. Teletext Characters (128..159)
+teletext_blit_128_159: count=32 ok=true err=nil
+
+## 6. Event Queue
+fifo_order: 1,2,3
+queue_depth_512: received=256 first=1 last=256 sentinel_received=false
+timer0_vs_queue: queued -> timer(0)

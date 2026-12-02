@@ -14,7 +14,7 @@ Goal: a repo that boots a "hello" kernel, with the tools to test it, and answers
 - [x] M0-02 `docs/setup.md`: installing CraftOS-PC, running a project folder as a computer, running headless tests, configuring a 1.21.1 test server/world with CC:Tweaked and raised storage quota.
 - [x] M0-03 `tools/run-tests` runner (headless CraftOS-PC) with exit codes; one dummy passing test.
 - [x] M0-04 Platform shim skeleton `kernel/platform/` and `mock.lua` (virtual time, virtual fs, virtual modems).
-- [ ] M0-05 `docs/ccapi-notes.md`: verified facts about yield limits, `fs` attributes and quota, modem channel limits, monitor sizes, teletext characters, event queue behaviour. Each fact has the experiment that proved it, in the emulator **and** in the real mod. **(H)**
+- [x] M0-05 `docs/ccapi-notes.md`: verified facts about yield limits, `fs` attributes and quota, modem channel limits, monitor sizes, teletext characters, event queue behaviour. Each fact has the experiment that proved it, in the emulator **and** in the real mod. **(H)**
 - [x] M0-06 **Spike: RV32 interpreter speed.** Minimal RV32I loop in Lua, benchmark instructions/second in CraftOS-PC and in the real mod. Write `docs/decisions/0001-vm-performance.md` with real numbers. **(H: go/no-go for M5)**
 - [ ] M0-07 **Spike: teletext framebuffer.** Draw a gradient and a moving rectangle with the 2x3 sub-pixel scheme on the computer terminal and on a monitor; measure frame rate. **(P)**
 - [ ] M0-08 **Spike: modem throughput.** Measure message size limits, latency, and loss on wired and wireless modems. **(P, H)**
