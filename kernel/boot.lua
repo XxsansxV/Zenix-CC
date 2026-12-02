@@ -32,6 +32,8 @@ M.CORE_MODULES = {
     "kernel.proc",
     "kernel.syscall",
     "kernel.dev.console",
+    "kernel.dev.kmsg",
+    "kernel.core.panic",
 }
 
 local function parse_cc_version(host)

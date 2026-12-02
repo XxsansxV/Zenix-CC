@@ -37,7 +37,7 @@ Goal: processes, scheduling, syscalls (native process type), terminal output.
 - [x] M1-07 Syscall dispatcher with argument validation; `getpid`, `getppid`, `_exit`, `spawn`/`posix_spawn`, `waitpid`, `nanosleep`, `clock_gettime`.
 - [x] M1-08 Console driver and a minimal line-based console (no termios yet).
 - [x] M1-09 `init` (PID 1) with orphan reparenting and zombie reaping.
-- [ ] M1-10 Panic handler with screen dump; `/dev/kmsg` source.
+- [x] M1-10 Panic handler with screen dump; `/dev/kmsg` source.
 - [ ] M1-11 Kernel selftests for all of the above. **(P)**
 
 **Exit:** `init` spawns a native "hello" program that sleeps and exits; the parent reaps it; tests pass in CraftOS-PC and in the real game.
