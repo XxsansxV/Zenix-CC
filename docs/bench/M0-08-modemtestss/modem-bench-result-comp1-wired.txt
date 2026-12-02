@@ -1,0 +1,29 @@
+# Zenix-CC M0-08 Modem Throughput Benchmark
+Host: ComputerCraft 1.122.0 (Minecraft 1.21.1) | Lua: Lua 5.2
+Mode: two_computer | TX: right (wireless=false) -> RX: remote | distance=7 (number)
+
+## 1. Message Size & Binary Integrity
+| Bytes | TX OK | RX OK | Binary OK | Distance | Error |
+|---:|---|---|---|---|---|
+| 64 | true | true | true | 7 | - |
+| 512 | true | true | true | 7 | - |
+| 1500 | true | true | true | 7 | - |
+| 4096 | true | true | true | 7 | - |
+| 16384 | true | true | true | 7 | - |
+| 65536 | true | true | true | 7 | - |
+| 131072 | true | true | true | 7 | - |
+| 262144 | true | true | true | 7 | - |
+
+## 2. Latency
+| Payload (B) | Iters | Received | Min (ms) | Avg (ms) | Max (ms) |
+|---:|---:|---:|---:|---:|---:|
+| 64 | 50 | 50 | 0 | 0.64 | 1 |
+| 1500 | 50 | 50 | 2 | 3.76 | 6 |
+
+## 3. Burst Throughput & Loss (1500 B Ethernet MTU)
+| Burst | Sent | Received | Loss (%) | Elapsed (ms) | Frames/s | KiB/s |
+|---|---:|---:|---:|---:|---:|---:|
+| unpaced_64 | 64 | 64 | 0.0% | 9 | 7111.1 | 10416.7 |
+| unpaced_200 | 200 | 200 | 0.0% | 30 | 6666.7 | 9765.6 |
+| unpaced_300 | 300 | 0 | 100.0% | 996 | 0.0 | 0.0 |
+| paced_400_w32 | 400 | 400 | 0.0% | 73 | 5479.5 | 8026.5 |

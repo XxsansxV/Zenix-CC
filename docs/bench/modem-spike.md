@@ -19,49 +19,45 @@ Task: `M0-08` (`DESIGN.md` §7, `ROADMAP.md`).
 
 ### CraftOS-PC v2.8.3 (`ComputerCraft 1.112.0`, Lua 5.2, `periphemu` wired `left -> right`)
 
-Command:
-```bash
-craftos --headless -d /tmp/zx-modem --mount-ro zenix=$PWD \
-  --script tests/bench/run_modem_bench.lua
-cat /tmp/zx-modem/computer/0/modem-bench-result.txt
-```
-
 - **Distance reported:** `0` (`number`)
-- **Size & binary integrity:** All tested sizes (`64`, `512`, `1500`, `4096`, `16384`, `65536`,
-  `131072`, `262144` bytes) transmitted, received, and passed byte-for-byte binary verification
-  (`0..255`).
-- **Latency (50 iters):** `64 B` avg `0.10 ms` (min `0`, max `1`); `1500 B` avg `0.10 ms`
-  (min `0`, max `1`).
-- **Burst throughput & loss (1500 B Ethernet MTU):**
+- **Size & binary integrity:** All tested sizes (`64 B`–`262,144 B`) passed (`Binary OK = true`).
+- **Latency (50 iters):** `64 B` avg `0.10 ms`; `1500 B` avg `0.10 ms`.
+- **Bursts (`1500 B`):** `0.0%` loss on `unpaced_64/200/300` and `paced_400_w32`
+  (`13,333–16,000` frames/s, `19.5–23.4 MiB/s`).
 
-| Burst | Sent | Received | Loss (%) | Elapsed (ms) | Frames/s | KiB/s |
-|---|---:|---:|---:|---:|---:|---:|
-| `unpaced_64` | 64 | 64 | 0.0% | 4 | 16,000.0 | 23,437.5 |
-| `unpaced_200` | 200 | 200 | 0.0% | 13 | 15,384.6 | 22,536.1 |
-| `unpaced_300` | 300 | 300 | 0.0% | 19 | 15,789.5 | 23,129.1 |
-| `paced_400_w32` | 400 | 400 | 0.0% | 30 | 13,333.3 | 19,531.2 |
+### Real Minecraft 1.21.1 + CC:Tweaked 1.122.0 (two-computer wired & wireless)
 
-*(CraftOS-PC does not enforce CC:Tweaked's 256-event queue cap or Minecraft server tick latency;
-real-mod measurements are required below.)*
+Raw captures (5 runs total under `docs/bench/M0-08-modemtestss/`):
+- Wired (2 directions, distance `7` blocks):
+  [`modem-bench-result-comp1-wired.txt`](M0-08-modemtestss/modem-bench-result-comp1-wired.txt),
+  [`modem-bench-result-comp2-wired.txt`](M0-08-modemtestss/modem-bench-result-comp2-wired.txt)
+- Wireless (2 directions, distance `5` blocks):
+  [`modem-bench-result-comp1-wireless.txt`](M0-08-modemtestss/modem-bench-result-comp1-wireless.txt),
+  [`modem-bench-result-comp2-wireless.txt`](M0-08-modemtestss/modem-bench-result-comp2-wireless.txt)
+- Wireless (longer range, distance `27.0185` blocks):
+  [`modem-bench-result-comp1-wireless-32b.txt`](M0-08-modemtestss/modem-bench-result-comp1-wireless-32b.txt)
 
-### Real Minecraft 1.21.1 + CC:Tweaked (wired and wireless)
+| Run | Medium | `distance` (`type`) | Max Size / Binary OK | Avg RTT `64 B` / `1500 B` | `unpaced_200` Loss | `unpaced_300` Result | `paced_400_w32` (FPS / KiB/s / Loss) |
+|---|---|---|---|---|---|---|---|
+| `comp1-wired` | Wired | `7` (`number`) | `262,144 B` / `true` | `0.64 ms` / `3.76 ms` | `0.0%` (`6,667` fps) | **Timeout** (`0/300`, queue overflow) | **5,479.5 fps** / **8,026.5 KiB/s** / `0.0%` |
+| `comp2-wired` | Wired | `7` (`number`) | `262,144 B` / `true` | `0.60 ms` / `4.90 ms` | `0.0%` (`4,082` fps) | **Timeout** (`0/300`, queue overflow) | **2,614.4 fps** / **3,829.7 KiB/s** / `0.0%` |
+| `comp1-wireless` | Wireless | `5` (`number`) | `262,144 B` / `true` | `0.80 ms` / `5.04 ms` | `0.0%` (`5,128` fps) | **Timeout** (`0/300`, queue overflow) | **3,773.6 fps** / **5,527.7 KiB/s** / `0.0%` |
+| `comp2-wireless` | Wireless | `5` (`number`) | `262,144 B` / `true` | `0.34 ms` / `2.96 ms` | `0.0%` (`7,407` fps) | **Timeout** (`0/300`, queue overflow) | **10,810.8 fps** / **15,836.1 KiB/s** / `0.0%` |
+| `comp1-wireless-32b` | Wireless | `27.0185` (`number`) | `262,144 B` / `true` | `0.76 ms` / `5.30 ms` | `0.0%` (`4,000` fps) | **Timeout** (`0/300`, queue overflow) | **4,301.1 fps** / **6,300.4 KiB/s** / `0.0%` |
 
-Status: **PENDING (human real-game run)**.
-
-#### How to reproduce in-game
-- **Option A — Two computers (recommended; measures real RTT, wired & wireless distance):**
-  1. Connect two Advanced Computers with **wired modems + networking cable** (and repeat with
-     **wireless modems** separated by e.g. 10–30 blocks).
-  2. On Computer B: `tests/bench/run_modem_bench.lua responder [side]`
-  3. On Computer A: `tests/bench/run_modem_bench.lua sender [side]`
-  4. Copy `/modem-bench-result.txt` from Computer A to `docs/bench/modem-bench-wired.txt` (and
-     `docs/bench/modem-bench-wireless.txt`).
-- **Option B — Single computer with 2 modems:**
-  1. Attach two wired modems (connected by cable) or two wireless modems to one computer.
-  2. Run `tests/bench/run_modem_bench.lua self [tx_side] [rx_side]`.
-  3. Copy `/modem-bench-result.txt` to `docs/bench/modem-bench-wired.txt` (or `-wireless.txt`).
-
-| Medium | Max Size | Binary OK | `distance` | Avg RTT (1500 B) | `unpaced_300` Loss | `paced_400_w32` (FPS / KiB/s / Loss) |
-|---|---:|---|---|---|---|---|
-| Wired | pending | - | - | - | - | - |
-| Wireless | pending | - | - | - | - | - |
+## Takeaways for M6 (TCP/IP) and M7 (WiFi)
+1. **The 256-event queue cap is the real bottleneck for packet loss:** On every single run (wired
+   and wireless), `unpaced_64` and `unpaced_200` achieved **0.0% loss**, while `unpaced_300`
+   overflowed the receiver's 256-event queue (`docs/ccapi-notes.md` §7), silently tail-dropping
+   frames #257–300 **and** the trailing `burst_end` control frame. Adding a simple 32-frame pacing
+   window (`paced_400_w32`) eliminated loss completely (`0.0%`) while sustaining **3.8–15.8 MiB/s**
+   (`2,614–10,811` 1500 B frames/s).
+   - **Design rule for M6:** Keep default TCP `rwnd`/`cwnd` well below 256 packets (e.g. 32–64
+     packets max) and drain `modem_message` events every scheduler tick.
+2. **Binary Ethernet framing is rock-solid:** All sizes up to `262,144` bytes (174x the 1500 B MTU)
+   passed byte-for-byte binary verification (`0..255`) on both wired and wireless modems.
+3. **Sub-tick latency:** Two-computer RTT is `0.34–0.80 ms` for `64 B` and `2.96–5.30 ms` for
+   `1500 B` (well below Minecraft's 50 ms tick), independent of distance while in range.
+4. **Distance field:** Both wired (`7`, integer block distance) and wireless (`5`, `27.0185...`,
+   float Euclidean distance) report `distance` as a `number` in real CC:Tweaked 1.122.0. Wireless
+   distance directly supports simulated RSSI and roaming decisions in M7.

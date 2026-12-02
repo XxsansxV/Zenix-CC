@@ -91,7 +91,7 @@ limit (budgeted slices of a few tens of milliseconds; never rely on CraftOS-PC's
 | Max open channels per modem | `128` (129th `open()` throws `Too many open channels`). | `128` (129th `open()` throws `Too many open channels`). |
 | Invalid channels (`-1`, `65536`) | Throws `bad argument #1 (channel out of range)`. | Throws `Expected number in range 0-65535`. Valid range: `0..65535`. |
 | Self-receive (`transmit` on own open channel) | `false`. | `false` (modem does not hear its own transmission). |
-| Peer delivery `distance` (wired vs wireless) & range semantics | Not probed with 2 modems headless. | Skipped (1 modem attached during M0-05 probe); **to be measured in M0-08** (modem throughput spike). |
+| Peer delivery `distance` (wired vs wireless) | `0` (`number`) between two `periphemu` wired modems on one computer. | Verified in **M0-08** (`docs/bench/modem-spike.md`): **wired** reports Euclidean block distance as a `number` (e.g. `7`); **wireless** reports exact float Euclidean distance as a `number` (e.g. `5`, `27.018512172212592`). |
 
 ---
 
