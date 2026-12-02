@@ -32,7 +32,7 @@ Goal: processes, scheduling, syscalls (native process type), terminal output.
 - [x] M1-02 Boot sequence and platform checks with actionable error messages.
 - [x] M1-03 Event dispatcher: platform events routed to registered handlers.
 - [x] M1-04 Scheduler main loop with time budget per iteration; timers; wait queues.
-- [ ] M1-05 Process table, PID allocation, credentials, process states.
+- [x] M1-05 Process table, PID allocation, credentials, process states.
 - [ ] M1-06 Native process loader: sandboxed environment exposing only `posix`; coroutine-based syscalls.
 - [ ] M1-07 Syscall dispatcher with argument validation; `getpid`, `getppid`, `_exit`, `spawn`/`posix_spawn`, `waitpid`, `nanosleep`, `clock_gettime`.
 - [ ] M1-08 Console driver and a minimal line-based console (no termios yet).
